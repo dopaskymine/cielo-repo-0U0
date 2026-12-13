@@ -1,0 +1,280 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Apex Product Update – mockup v2</title>
+<style>
+  :root{
+    --red:#DB0011; --red-dark:#A8000B; --t1:#F28A93; --t2:#F7C5CA; --t3:#FCE8EA;
+    --ink:#1F1F1F; --body:#3D3D3D; --muted:#767676; --panel:#F3F3F3; --line:#E3E3E3; --good:#1E6B3A;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  html,body{background:#EEEAE9}
+  body{
+    font-family:"Univers Next for HSBC","Helvetica Neue",Helvetica,Arial,sans-serif;
+    color:var(--body); -webkit-font-smoothing:antialiased;
+    background-image:radial-gradient(#D6CFCD 1px,transparent 1px);
+    background-size:16px 16px; padding:28px 0 40px;
+  }
+  .pre{width:600px;margin:0 auto 12px;display:flex;justify-content:space-between;font-size:11px;color:var(--muted)}
+  .pre a{color:var(--muted)}
+  .card{width:600px;margin:0 auto;background:#fff;border-radius:6px;overflow:hidden;box-shadow:0 1px 2px rgba(0,0,0,.06),0 8px 30px rgba(0,0,0,.06)}
+  .pad{padding:0 40px}
+
+  .hdr{display:flex;justify-content:space-between;align-items:center;padding:22px 40px}
+  .logo{display:flex;align-items:center;gap:10px;font-weight:700;font-size:18px;letter-spacing:.5px;color:var(--ink)}
+  .hdr .meta{font-size:12px;color:var(--muted);text-align:right;line-height:1.4}
+  .hdr .meta b{color:var(--ink);font-weight:600}
+
+  /* hero */
+  .hero{position:relative;height:330px}
+  .hero img{display:block}
+  .tb{position:absolute;left:0;top:196px;width:250px;height:134px;background:var(--red);color:#fff;padding:18px 22px 0 40px}
+  .tb .k{font-size:10px;letter-spacing:2px;text-transform:uppercase;opacity:.85}
+  .tb .t{font-weight:300;font-size:34px;line-height:1;letter-spacing:-1px;margin-top:10px}
+  .tb .i{font-size:11px;opacity:.85;margin-top:10px}
+  .hero .lede{position:absolute;left:270px;top:304px;font-size:12px;color:var(--muted)}
+
+  .index{display:grid;grid-template-columns:repeat(4,1fr);gap:6px;padding:22px 40px 0}
+  .index a{display:block;background:var(--panel);padding:12px 12px 14px;text-decoration:none;color:var(--ink);border-top:3px solid var(--red)}
+  .index a b{display:block;font-size:20px;font-weight:300;color:var(--red);letter-spacing:-.5px}
+  .index a span{display:block;font-size:12px;line-height:1.3;margin-top:4px}
+
+  .intro{padding:26px 40px 0;display:flex;gap:14px;align-items:flex-start}
+  .av{width:44px;height:44px;flex:none;border-radius:50%;background:var(--t3);border:2px solid var(--red);display:flex;align-items:center;justify-content:center;font-weight:600;color:var(--red);font-size:14px}
+  .intro p{font-size:14px;line-height:1.6}
+  .intro .n{font-size:12px;color:var(--muted);margin-top:4px}
+
+  .sec{padding:40px 40px 0}
+  .sh{display:flex;align-items:center;gap:12px;margin-bottom:6px}
+  .sh .num{background:var(--ink);color:#fff;font-size:11px;font-weight:700;padding:3px 7px;letter-spacing:.5px}
+  .sh .ey{font-size:11px;letter-spacing:2px;text-transform:uppercase;color:var(--red);font-weight:600}
+  .sh .ln{flex:1;height:1px;background:var(--line)}
+  h2{font-size:24px;font-weight:300;color:var(--ink);letter-spacing:-.4px;line-height:1.25;margin:10px 0 18px}
+  .link{font-size:14px;font-weight:600;color:var(--ink);text-decoration:none}
+  .link span{color:var(--red)}
+  .btn{display:inline-block;background:var(--red);color:#fff;font-size:14px;font-weight:600;padding:12px 22px;text-decoration:none}
+
+  /* 01 metrics */
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);border:1px solid var(--line)}
+  .kpi{background:#fff;padding:18px 18px 16px}
+  .kpi .l{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  .kpi .v{font-size:34px;font-weight:300;color:var(--ink);letter-spacing:-1px;margin-top:6px}
+  .kpi .v small{font-size:16px;color:var(--muted);margin-left:2px}
+  .kpi .d{font-size:12px;font-weight:600;color:var(--good);margin-top:2px}
+  .kpi .d i{font-style:normal;color:var(--muted);font-weight:400}
+  .chart{background:var(--panel);padding:18px 20px 14px;margin-top:12px}
+  .chart .ct{display:flex;justify-content:space-between;font-size:12px;color:var(--ink);font-weight:600}
+  .chart .ct span{font-weight:400;color:var(--muted)}
+  .bars{display:flex;align-items:flex-end;gap:10px;height:120px;margin-top:14px;border-bottom:1px solid #CFCFCF}
+  .bars div{flex:1;background:var(--t2);position:relative}
+  .bars div.on{background:var(--red)}
+  .bars div.on::before{content:"12.5k";position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:11px;font-weight:700;color:var(--red)}
+  .wk{display:flex;gap:10px;margin-top:6px}
+  .wk span{flex:1;text-align:center;font-size:10px;color:var(--muted)}
+  .take{font-size:14px;line-height:1.55;margin-top:14px}
+  .take b{color:var(--ink)}
+
+  /* 02 voc */
+  .vocs{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+  .voc{border:1px solid var(--line);padding:20px 18px 18px;display:flex;flex-direction:column}
+  .voc .seg{font-size:11px;letter-spacing:1px;text-transform:uppercase;color:var(--muted)}
+  .voc .big{font-size:40px;font-weight:300;color:var(--red);letter-spacing:-1.5px;margin-top:8px;line-height:1}
+  .voc .what{font-size:13px;color:var(--ink);font-weight:600;margin-top:4px}
+  .flow{display:flex;align-items:center;gap:6px;margin:14px 0;font-size:12px}
+  .flow span{background:var(--panel);padding:4px 7px}
+  .flow span.after{background:var(--t3);color:var(--red-dark);font-weight:600}
+  .voc q{font-size:13px;line-height:1.55;quotes:"“" "”";color:var(--body);border-left:2px solid var(--red);padding-left:10px;flex:1}
+  .voc .who{font-size:11px;color:var(--muted);margin-top:10px}
+
+  /* 03 endorsement */
+  .vid{position:relative;height:260px;background:#2B2B2B;overflow:hidden}
+  .vid svg{position:absolute;right:0;bottom:0}
+  .vid .play{position:absolute;left:40px;top:50%;transform:translateY(-50%);display:flex;align-items:center;gap:14px;color:#fff}
+  .vid .play b{width:64px;height:64px;background:var(--red);display:flex;align-items:center;justify-content:center}
+  .vid .play b::after{content:"";border-left:18px solid #fff;border-top:11px solid transparent;border-bottom:11px solid transparent;margin-left:5px}
+  .vid .play span{font-size:13px;line-height:1.4}
+  .vid .dur{position:absolute;left:40px;bottom:22px;font-size:11px;color:#fff;background:rgba(255,255,255,.15);padding:3px 8px}
+  .vid .tile{position:absolute;width:14px;height:14px}
+  .quote{padding:22px 0 0;display:flex;gap:16px}
+  .quote .qm{font-family:Georgia,serif;font-size:72px;line-height:.8;color:var(--red);font-weight:700}
+  .quote p{font-size:21px;font-weight:300;line-height:1.35;color:var(--ink);letter-spacing:-.2px}
+  .quote .by{font-size:13px;color:var(--muted);margin-top:12px}
+  .quote .by b{color:var(--ink);font-weight:600}
+
+  /* 04 hot news */
+  .grp{margin-bottom:18px}
+  .gh{display:flex;align-items:center;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:6px;font-size:12px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;color:var(--ink)}
+  .gh span{font-weight:400;color:var(--muted);letter-spacing:0;text-transform:none}
+  .item{display:flex;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:flex-start}
+  .box{width:18px;height:18px;flex:none;margin-top:1px;border:2px solid var(--red);position:relative}
+  .box.done{background:var(--red)}
+  .box.done::after{content:"";position:absolute;left:4px;top:0;width:5px;height:10px;border:solid #fff;border-width:0 2px 2px 0;transform:rotate(45deg)}
+  .box.half{background:linear-gradient(90deg,var(--red) 50%,#fff 50%)}
+  .box.todo{border-color:#BDBDBD}
+  .item .tx{flex:1}
+  .item .tt{font-size:15px;color:var(--ink);font-weight:500}
+  .item .ds{font-size:13px;color:var(--muted);line-height:1.45;margin-top:2px}
+  .item .dt{font-size:11px;color:var(--muted);letter-spacing:1px;white-space:nowrap;margin-top:3px}
+  .item .tg{font-size:10px;font-weight:700;letter-spacing:1px;padding:2px 6px;margin-left:6px;vertical-align:2px;background:#E6ECF3;color:#4A5B6E}
+
+  /* closing */
+  .close{background:#1C1C1C;color:#fff;padding:36px 40px;display:flex;justify-content:space-between;position:relative;overflow:hidden;margin-top:36px}
+  .close h2{font-size:34px;font-weight:300;line-height:1.05;letter-spacing:-1px;color:#fff;margin:0}
+  .close h2 b{font-weight:700;font-style:italic}
+  .close .arrow{margin-top:22px;font-size:14px;text-decoration:underline;text-underline-offset:3px}
+  .close .cols{display:flex;gap:30px;font-size:13px;line-height:1.9;color:#CFCFCF;z-index:1}
+  .close .cols h4{color:#fff;font-size:13px;margin-bottom:4px}
+  .close .sq{position:absolute;right:0;bottom:0;display:grid;grid-template-columns:repeat(3,18px);grid-auto-rows:18px}
+
+  .foot{width:600px;margin:18px auto 0;font-size:11px;color:var(--muted);line-height:1.6;text-align:center}
+  .foot .cls{display:inline-block;border:1px solid var(--muted);padding:2px 8px;letter-spacing:1.5px;font-weight:700;margin-bottom:8px;color:var(--body)}
+  .foot a{color:var(--muted)}
+</style>
+</head>
+<body>
+  <div class="pre"><span>12.5k weekly users, −40% reconciliation time, and what's shipping next.</span><a href="#">View in browser</a></div>
+
+  <div class="card">
+    <div class="hdr">
+      <div class="logo">
+        <svg width="34" height="17" viewBox="0 0 34 17" aria-hidden="true">
+          <polygon points="8.5,0 25.5,0 17,8.5" fill="#DB0011"/><polygon points="8.5,17 25.5,17 17,8.5" fill="#DB0011"/>
+          <polygon points="0,8.5 8.5,0 8.5,17" fill="#DB0011"/><polygon points="34,8.5 25.5,0 25.5,17" fill="#DB0011"/>
+        </svg>
+        HSBC
+      </div>
+      <div class="meta"><b>Apex Product Update</b><br>Issue 12 · December 2026</div>
+    </div>
+
+    <!-- HERO -->
+    <div class="hero">
+      <img src="../illustrations/h1-platform.svg" width="600" height="300" alt="Illustration: the Apex platform shown as four connected stations: metrics, customer voices, endorsement and new releases">
+      <div class="tb"><div class="k">Apex · Product update</div><div class="t">What's new<br>in Apex</div><div class="i">December '26 · Issue 12</div></div>
+      <div class="lede">Metrics, client voices and what's shipping next.</div>
+    </div>
+    <div class="index">
+      <a href="#m"><b>01</b><span>Product metrics</span></a>
+      <a href="#v"><b>02</b><span>Voice of Customer</span></a>
+      <a href="#e"><b>03</b><span>User endorsement</span></a>
+      <a href="#h"><b>04</b><span>Hot news</span></a>
+    </div>
+
+    <div class="intro">
+      <div class="av">AL</div>
+      <div><p>Usage hit a new high in November, and two client teams told us how Apex changed their day. Here's the full picture, including what we're building next.</p><div class="n">Alex Lee, Head of Product, Apex</div></div>
+    </div>
+
+    <!-- 01 METRICS -->
+    <div class="sec" id="m">
+      <div class="sh"><span class="num">01</span><span class="ey">Product metrics</span><span class="ln"></span></div>
+      <h2>How colleagues used Apex in November</h2>
+      <div class="kpis">
+        <div class="kpi"><div class="l">Monthly active users</div><div class="v">12,480</div><div class="d">▲ 8.2% <i>vs Oct</i></div></div>
+        <div class="kpi"><div class="l">Sessions per user</div><div class="v">14.6</div><div class="d">▲ 1.1 <i>vs Oct</i></div></div>
+        <div class="kpi"><div class="l">Task completion rate</div><div class="v">93<small>%</small></div><div class="d">▲ 3 pts <i>vs Oct</i></div></div>
+        <div class="kpi"><div class="l">Avg. time to approve</div><div class="v">2.4<small>h</small></div><div class="d">▼ 38% <i>faster vs Oct</i></div></div>
+      </div>
+      <div class="chart">
+        <div class="ct">Weekly active users <span>Last 8 weeks</span></div>
+        <div class="bars">
+          <div style="height:52%"></div><div style="height:58%"></div><div style="height:55%"></div><div style="height:63%"></div>
+          <div style="height:68%"></div><div style="height:72%"></div><div style="height:79%"></div><div class="on" style="height:88%"></div>
+        </div>
+        <div class="wk"><span>W41</span><span>W42</span><span>W43</span><span>W44</span><span>W45</span><span>W46</span><span>W47</span><span>W48</span></div>
+      </div>
+      <p class="take"><b>Takeaway:</b> weekly use is up 70% since the approvals dashboard launched in W44.</p>
+    </div>
+
+    <!-- 02 VOICE OF CUSTOMER -->
+    <div class="sec" id="v">
+      <div class="sh"><span class="num">02</span><span class="ey">Voice of Customer</span><span class="ln"></span></div>
+      <h2>The business value our clients are seeing</h2>
+      <div class="vocs">
+        <div class="voc">
+          <div class="seg">Global Payments · Hong Kong</div>
+          <div class="big">−40%</div>
+          <div class="what">reconciliation time</div>
+          <div class="flow"><span>3 systems</span>→<span class="after">1 view</span></div>
+          <q>We used to chase status across three tools. Now the whole team works from one screen.</q>
+          <div class="who">Operations lead, corporate client</div>
+        </div>
+        <div class="voc">
+          <div class="seg">Trade Finance · UK</div>
+          <div class="big">2d → 4h</div>
+          <div class="what">document checks</div>
+          <div class="flow"><span>Manual review</span>→<span class="after">Auto-checks</span></div>
+          <q>Apex flags the exceptions, so my analysts only look at what actually needs a human.</q>
+          <div class="who">Head of Trade Ops, client team</div>
+        </div>
+      </div>
+      <p style="margin-top:16px"><a class="link" href="#">Read the full client stories <span>→</span></a></p>
+    </div>
+
+    <!-- 03 ENDORSEMENT -->
+    <div class="sec" id="e">
+      <div class="sh"><span class="num">03</span><span class="ey">User endorsement</span><span class="ln"></span></div>
+      <div class="vid">
+        <svg width="300" height="260" viewBox="0 0 300 260" aria-hidden="true">
+          <rect x="40" y="0" width="260" height="260" fill="#DB0011"/>
+          <rect x="40" y="0" width="60" height="60" fill="#A8000B"/><rect x="240" y="200" width="60" height="60" fill="#F28A93"/>
+          <path d="M80,260 Q90,170 170,168 Q250,170 260,260z" fill="#2B2B2B"/>
+          <rect x="155" y="135" width="30" height="40" fill="#F7C5CA"/>
+          <path d="M120,150 V95 a50,50 0 0 1 100,0 V150 h-20 V100 q-30,-28 -60,-16 V150z" fill="#1F1F1F"/>
+          <ellipse cx="170" cy="105" rx="34" ry="40" fill="#FCE8EA"/>
+          <path d="M136,100 a34,36 0 0 1 68,-8 q-30,-20 -68,8z" fill="#1F1F1F"/>
+        </svg>
+        <div class="play"><b></b><span>Watch Maria's story<br><span style="opacity:.7">on Microsoft Stream</span></span></div>
+        <div class="dur">▶ 1:42</div>
+      </div>
+      <div class="quote">
+        <div class="qm">“</div>
+        <div>
+          <p>Apex gave my team back a full day every week. Approvals that took three emails now take one click.</p>
+          <div class="by"><b>Maria Chen</b> · Head of Payments Operations, Hong Kong</div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 04 HOT NEWS -->
+    <div class="sec" id="h">
+      <div class="sh"><span class="num">04</span><span class="ey">Hot news</span><span class="ln"></span></div>
+      <h2>What we shipped, and what's on the list</h2>
+      <div class="grp">
+        <div class="gh">Released <span>2 items</span></div>
+        <div class="item"><div class="box done"></div><div class="tx"><div class="tt">Approvals dashboard</div><div class="ds">Every pending request in one view, with bulk approve.</div></div><div class="dt">2 DEC</div></div>
+        <div class="item"><div class="box done"></div><div class="tx"><div class="tt">Smart alerts in Teams</div><div class="ds">Get notified before a limit is hit or a payment is held.</div></div><div class="dt">18 NOV</div></div>
+      </div>
+      <div class="grp">
+        <div class="gh">In progress <span>2 items</span></div>
+        <div class="item"><div class="box half"></div><div class="tx"><div class="tt">Client onboarding hub <span class="tg">BETA</span></div><div class="ds">Guided KYC and account set-up. Beta open to 3 markets.</div></div><div class="dt">JAN 2027</div></div>
+        <div class="item"><div class="box half"></div><div class="tx"><div class="tt">Bulk payments upload</div><div class="ds">Upload up to 5,000 payments with line-by-line checks.</div></div><div class="dt">FEB 2027</div></div>
+      </div>
+      <div class="grp">
+        <div class="gh">Up next <span>2 items</span></div>
+        <div class="item"><div class="box todo"></div><div class="tx"><div class="tt">Mobile approvals</div><div class="ds">Approve on the go from the HSBC Worker app.</div></div><div class="dt">Q1 2027</div></div>
+        <div class="item"><div class="box todo"></div><div class="tx"><div class="tt">Multi-currency reporting</div><div class="ds">One report across all your booking currencies.</div></div><div class="dt">Q2 2027</div></div>
+      </div>
+      <a class="link" href="#">See the full roadmap <span>→</span></a>
+    </div>
+
+    <div class="close">
+      <div>
+        <h2>Questions or<br><b>feedback?</b></h2>
+        <div class="arrow">↗ Talk to the Apex team on Teams</div>
+      </div>
+      <div class="cols">
+        <div><h4>Learn</h4>Release notes<br>User guides<br>Training</div>
+        <div><h4>Support</h4>Teams channel<br>Raise a ticket</div>
+      </div>
+      <div class="sq"><i></i><i></i><i style="background:#DB0011"></i><i></i><i style="background:#DB0011"></i><i style="background:#A8000B"></i></div>
+    </div>
+  </div>
+
+  <div class="foot">
+    <div class="cls">INTERNAL</div><br>
+    You're receiving this because you're on the Apex users distribution list.<br>
+    <a href="#">Manage subscription</a> · <a href="#">Archive of past issues</a>
+  </div>
+</body>
+</html>

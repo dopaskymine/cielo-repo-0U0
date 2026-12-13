@@ -1,0 +1,53 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="600" height="300" viewBox="0 0 600 300">
+<defs></defs>
+<rect width="600" height="300" fill="#FFFFFF"/>
+<polygon points="400.0,118.0 360.0,187.3 280.0,187.3 240.0,118.0 280.0,48.7 360.0,48.7" fill="#FCE8EA"/><line x1="320" y1="118" x2="400.0" y2="118.0" stroke="#fff" stroke-width="1.2"/><line x1="320" y1="118" x2="360.0" y2="187.3" stroke="#fff" stroke-width="1.2"/><line x1="320" y1="118" x2="280.0" y2="187.3" stroke="#fff" stroke-width="1.2"/><line x1="320" y1="118" x2="240.0" y2="118.0" stroke="#fff" stroke-width="1.2"/><line x1="320" y1="118" x2="280.0" y2="48.7" stroke="#fff" stroke-width="1.2"/><line x1="320" y1="118" x2="360.0" y2="48.7" stroke="#fff" stroke-width="1.2"/><polygon points="560.0,118.0 520.0,187.3 440.0,187.3 400.0,118.0 440.0,48.7 520.0,48.7" fill="#EFEDED"/><line x1="480" y1="118" x2="560.0" y2="118.0" stroke="#fff" stroke-width="1.2"/><line x1="480" y1="118" x2="520.0" y2="187.3" stroke="#fff" stroke-width="1.2"/><line x1="480" y1="118" x2="440.0" y2="187.3" stroke="#fff" stroke-width="1.2"/><line x1="480" y1="118" x2="400.0" y2="118.0" stroke="#fff" stroke-width="1.2"/><line x1="480" y1="118" x2="440.0" y2="48.7" stroke="#fff" stroke-width="1.2"/><line x1="480" y1="118" x2="520.0" y2="48.7" stroke="#fff" stroke-width="1.2"/><rect x="396" y="116" width="34" height="4" fill="#F28A93"/><g>
+  <rect x="251.99999999999994" y="20.717967697244916" width="56" height="56" rx="3.36" fill="#DB0011"/>
+  <clipPath id="c25120"><rect x="251.99999999999994" y="20.717967697244916" width="56" height="56" rx="3.36"/></clipPath>
+  <g clip-path="url(#c25120)">
+    
+    <rect x="276.4719999999999" y="50.397967697244916" width="7.056" height="10.08" fill="#FCE8EA" opacity=".85"/>
+    <path d="M258.71999999999997,76.71796769724492 Q260.9599999999999,59.91796769724491 279.99999999999994,59.91796769724491 Q299.03999999999996,59.91796769724491 301.28,76.71796769724492z" fill="#2B2B2B"/>
+    <ellipse cx="279.99999999999994" cy="45.357967697244916" rx="8.4" ry="9.66" fill="#FCE8EA"/><circle cx="279.99999999999994" cy="34.857967697244916" r="4.620000000000001" fill="#2B2B2B"/><path d="M271.17999999999995,44.51796769724491 a8.82,8.82 0 0 1 17.64,0z" fill="#2B2B2B"/>
+  </g></g><rect x="297.99999999999994" y="10.717967697244916" width="22" height="22" rx="2" fill="#F7C5CA"/><path d="M308.99999999999994,26.717967697244916 l-5,-5 a2.6,2.6 0 0 1 5,-3 a2.6,2.6 0 0 1 5,3z" fill="#DB0011"/><g>
+  <rect x="212" y="90.00000000000001" width="56" height="56" rx="3.36" fill="#2B2B2B"/>
+  <clipPath id="c21290"><rect x="212" y="90.00000000000001" width="56" height="56" rx="3.36"/></clipPath>
+  <g clip-path="url(#c21290)">
+    
+    <rect x="236.472" y="119.68000000000002" width="7.056" height="10.08" fill="#FCE8EA" opacity=".85"/>
+    <path d="M218.72,146 Q220.96,129.20000000000002 240,129.20000000000002 Q259.04,129.20000000000002 261.28,146z" fill="#DB0011"/>
+    <ellipse cx="240" cy="114.64000000000001" rx="8.4" ry="9.66" fill="#FCE8EA"/><path d="M231.18,114.64000000000001 a8.82,9.240000000000002 0 0 1 17.64,0 q-8.4,-4.2 -17.64,0z" fill="#2B2B2B"/>
+  </g></g><g>
+  <rect x="252" y="159.2820323027551" width="56" height="56" rx="3.36" fill="#A8000B"/>
+  <clipPath id="c252159"><rect x="252" y="159.2820323027551" width="56" height="56" rx="3.36"/></clipPath>
+  <g clip-path="url(#c252159)">
+    <path d="M269.08,207.4420323027551 V182.2420323027551 a10.920000000000002,10.920000000000002 0 0 1 21.840000000000003,0 V207.4420323027551z" fill="#2B2B2B"/>
+    <rect x="276.472" y="188.9620323027551" width="7.056" height="10.08" fill="#FCE8EA" opacity=".85"/>
+    <path d="M258.72,215.2820323027551 Q260.96,198.4820323027551 280,198.4820323027551 Q299.04,198.4820323027551 301.28,215.2820323027551z" fill="#F7C5CA"/>
+    <ellipse cx="280" cy="183.9220323027551" rx="8.4" ry="9.66" fill="#FCE8EA"/>
+  </g></g><rect x="298" y="149.2820323027551" width="22" height="22" rx="2" fill="#fff" stroke="#DB0011" stroke-width="1.5"/><path d="M303.5,160.7820323027551 l4,4 l7,-8" fill="none" stroke="#DB0011" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/><g>
+  <rect x="492" y="20.717967697244916" width="56" height="56" rx="3.36" fill="#2B2B2B"/>
+  <clipPath id="c49220"><rect x="492" y="20.717967697244916" width="56" height="56" rx="3.36"/></clipPath>
+  <g clip-path="url(#c49220)">
+    
+    <rect x="516.472" y="50.397967697244916" width="7.056" height="10.08" fill="#FCE8EA" opacity=".85"/>
+    <path d="M498.72,76.71796769724492 Q500.96,59.91796769724491 520,59.91796769724491 Q539.04,59.91796769724491 541.28,76.71796769724492z" fill="#F28A93"/>
+    <ellipse cx="520" cy="45.357967697244916" rx="8.4" ry="9.66" fill="#FCE8EA"/><path d="M508.66,56.27796769724492 V43.67796769724492 a11.340000000000002,11.340000000000002 0 0 1 22.680000000000003,0 V56.27796769724492 h-5.04 V44.51796769724491 q-6.720000000000001,-6.720000000000001 -13.440000000000001,-5.04 V56.27796769724492z" fill="#111"/>
+  </g></g><g>
+  <rect x="532" y="90" width="56" height="56" rx="3.36" fill="#DB0011"/>
+  <clipPath id="c53290"><rect x="532" y="90" width="56" height="56" rx="3.36"/></clipPath>
+  <g clip-path="url(#c53290)">
+    <path d="M549.08,138.16 V112.96 a10.920000000000002,10.920000000000002 0 0 1 21.840000000000003,0 V138.16z" fill="#5A0007"/>
+    <rect x="556.472" y="119.68" width="7.056" height="10.08" fill="#FCE8EA" opacity=".85"/>
+    <path d="M538.72,146 Q540.96,129.2 560,129.2 Q579.04,129.2 581.28,146z" fill="#2B2B2B"/>
+    <ellipse cx="560" cy="114.64" rx="8.4" ry="9.66" fill="#FCE8EA"/>
+  </g></g><rect x="492" y="159.28203230275508" width="56" height="56" rx="3.4" fill="#fff" stroke="#E3DADA"/><rect x="503" y="189.28203230275508" width="6" height="14" fill="#F7C5CA"/><rect x="512.5" y="181.28203230275508" width="6" height="22" fill="#F7C5CA"/><rect x="522" y="185.28203230275508" width="6" height="18" fill="#F7C5CA"/><rect x="531.5" y="173.28203230275508" width="6" height="30" fill="#DB0011"/><g>
+  <rect x="354" y="70" width="96" height="96" rx="5.76" fill="#2B2B2B"/>
+  <clipPath id="c35470"><rect x="354" y="70" width="96" height="96" rx="5.76"/></clipPath>
+  <g clip-path="url(#c35470)">
+    
+    <rect x="395.952" y="120.88000000000001" width="12.095999999999998" height="17.279999999999998" fill="#F7C5CA" opacity=".85"/>
+    <path d="M365.52,166 Q369.36,137.2 402,137.2 Q434.64,137.2 438.48,166z" fill="#DB0011"/>
+    <ellipse cx="402" cy="112.24000000000001" rx="14.399999999999999" ry="16.56" fill="#F7C5CA"/><path d="M382.56,130.96 V109.36000000000001 a19.439999999999998,19.439999999999998 0 0 1 38.879999999999995,0 V130.96 h-8.639999999999999 V110.80000000000001 q-11.52,-11.52 -23.04,-8.639999999999999 V130.96z" fill="#F3F3F3"/>
+  </g></g><rect x="440" y="60" width="22" height="22" rx="2" fill="#DB0011"/><text x="451" y="81" font-family="Georgia,serif" font-size="22" font-weight="700" fill="#fff" text-anchor="middle">“</text><rect x="170" y="40" width="10" height="10" fill="#F7C5CA"/><rect x="600" y="220" width="14" height="14" fill="#F28A93"/><rect x="585" y="40" width="8" height="8" fill="#DB0011"/>
+</svg>
