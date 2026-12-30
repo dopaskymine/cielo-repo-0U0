@@ -1,0 +1,671 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Growth & Monetization: A Personal Wiki</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&family=Public+Sans:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#F3F5F2; --surface:#FFFFFF; --ink:#17211C; --muted:#56625B; --line:#D5DCD6;
+  --growth:#2C7A57; --growth-soft:#E0EFE6; --money:#9C6A12; --money-soft:#F5EAD3;
+  --wrong:#6B7280; --wrong-soft:#EEF0EE;
+  --head:"Bricolage Grotesque", "Helvetica Neue", Arial, sans-serif;
+  --body:"Public Sans", "Segoe UI", Roboto, Arial, sans-serif;
+  box-sizing:border-box;
+  padding-top:env(safe-area-inset-top,0px);
+  padding-bottom:env(safe-area-inset-bottom,0px);
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#111714; --surface:#19211D; --ink:#E5ECE7; --muted:#9BA8A0; --line:#2B3530;
+    --growth:#62BE92; --growth-soft:#1C3127; --money:#E2B05A; --money-soft:#372C19;
+    --wrong:#9AA3AE; --wrong-soft:#1E2522;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#111714; --surface:#19211D; --ink:#E5ECE7; --muted:#9BA8A0; --line:#2B3530;
+  --growth:#62BE92; --growth-soft:#1C3127; --money:#E2B05A; --money-soft:#372C19;
+  --wrong:#9AA3AE; --wrong-soft:#1E2522;
+}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:calc(env(safe-area-inset-top,0px) + 16px);scroll-behavior:smooth}
+@media (prefers-reduced-motion: reduce){html{scroll-behavior:auto}}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:var(--body);font-size:17px;line-height:1.62;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+a:focus-visible,button:focus-visible,input:focus-visible,summary:focus-visible{outline:3px solid var(--growth);outline-offset:2px;border-radius:4px}
+h1,h2,h3{font-family:var(--head);line-height:1.15;letter-spacing:-0.01em;margin:0}
+strong{font-weight:700}
+
+/* layout */
+.shell{display:grid;grid-template-columns:250px minmax(0,1fr);max-width:1180px;margin:0 auto;gap:56px;padding:0 28px}
+nav.toc{position:sticky;top:env(safe-area-inset-top,0px);align-self:start;height:100vh;padding:40px 0;overflow:auto}
+.toc p{font-family:var(--head);font-weight:700;font-size:15px;margin:0 0 12px}
+.toc ol{list-style:none;padding:0;margin:0;display:grid;gap:2px}
+.toc a{display:block;text-decoration:none;color:var(--muted);font-size:14.5px;line-height:1.35;padding:7px 10px;border-radius:6px;border-left:3px solid transparent}
+.toc a:hover{color:var(--ink);background:var(--surface)}
+.toc a.on{color:var(--ink);border-left-color:var(--growth);background:var(--surface)}
+.theme{margin-top:24px;font:inherit;font-size:13.5px;background:none;border:1px solid var(--line);color:var(--muted);padding:6px 10px;border-radius:6px;cursor:pointer}
+main{max-width:760px;padding:48px 0 120px}
+
+/* hero */
+.hero{padding:24px 0 40px;border-bottom:1px solid var(--line);margin-bottom:8px}
+.hero h1{font-size:clamp(38px,6vw,64px);font-weight:800;letter-spacing:-0.025em;max-width:14ch}
+.hero h1 .g{color:var(--growth)} .hero h1 .m{color:var(--money)}
+.hero .lede{font-size:19px;color:var(--muted);max-width:60ch;margin:20px 0 28px}
+.answer{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+.answer h2{font-size:20px;margin-bottom:12px}
+.answer ul{list-style:none;padding:0;margin:0;display:grid;gap:10px}
+.answer li{display:grid;grid-template-columns:120px 1fr;gap:14px;align-items:baseline}
+.answer li b{font-family:var(--head);font-size:17px}
+@media (max-width:560px){.answer li{grid-template-columns:1fr;gap:2px}}
+
+/* example card */
+.cast{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin:18px 0 6px}
+.cast div{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:14px 16px;font-size:15px}
+.cast b{display:block;font-family:var(--head);font-size:17px;margin-bottom:2px}
+@media (max-width:680px){.cast{grid-template-columns:1fr}}
+
+/* sections */
+section{padding-top:64px}
+section > h2{font-size:clamp(28px,4vw,38px);font-weight:700;max-width:22ch;margin-bottom:22px}
+h3{font-size:22px;font-weight:700;margin:40px 0 14px}
+p{margin:0 0 16px;max-width:68ch}
+.scene{border-left:4px solid var(--line);padding:4px 0 4px 20px;margin:0 0 20px;font-size:17.5px}
+.scene::before{content:"Picture this";display:block;font-family:var(--head);font-weight:700;font-size:14px;color:var(--muted);margin-bottom:4px}
+.rule{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 22px}
+.rule p:last-child{margin-bottom:0}
+.rule .lead{font-family:var(--head);font-weight:700;font-size:15px;color:var(--growth);margin:0 0 6px}
+.jargon{border-bottom:1.5px dotted var(--muted);cursor:help}
+
+/* tags */
+.tag{display:inline-flex;align-items:center;gap:6px;font-size:13px;font-weight:600;padding:2px 10px 2px 8px;border-radius:999px;white-space:nowrap;vertical-align:2px}
+.tag::before{content:"";width:8px;height:8px;border-radius:50%}
+.tag.g{background:var(--growth-soft);color:var(--growth)} .tag.g::before{background:var(--growth)}
+.tag.m{background:var(--money-soft);color:var(--money)} .tag.m::before{background:var(--money)}
+.tag.b{background:linear-gradient(90deg,var(--growth-soft) 50%,var(--money-soft) 50%);color:var(--ink)}
+.tag.b::before{background:linear-gradient(90deg,var(--growth) 50%,var(--money) 50%)}
+.tag.f{background:var(--wrong-soft);color:var(--muted)} .tag.f::before{background:var(--muted)}
+
+/* wrong vs right */
+.vs{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:8px 0 26px}
+.vs > div{border-radius:12px;padding:16px 18px;font-size:15.5px;line-height:1.55}
+.vs .wrong{background:var(--wrong-soft);border:1.5px dashed var(--wrong);color:var(--muted)}
+.vs .right{background:var(--surface);border:2px solid var(--ink)}
+.vs h4{font-family:var(--head);font-size:16px;margin:0 0 8px}
+.vs .wrong h4{color:var(--wrong)}
+.vs p{margin:0 0 8px} .vs p:last-child{margin:0}
+.vs ul{margin:0;padding-left:18px} .vs li{margin-bottom:4px}
+@media (max-width:620px){.vs{grid-template-columns:1fr}}
+
+/* tables */
+.tbl{overflow-x:auto;margin:6px 0 26px;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+table{border-collapse:collapse;width:100%;min-width:620px;font-size:15px}
+th,td{text-align:left;vertical-align:top;padding:12px 14px;border-bottom:1px solid var(--line)}
+th{font-family:var(--head);font-size:14.5px;font-weight:700;background:var(--bg)}
+tr:last-child td{border-bottom:none}
+td.step{font-family:var(--head);font-weight:700;white-space:nowrap}
+
+/* flow cards */
+.flow{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:26px 26px 6px;margin:22px 0 30px}
+.flow.g{border-top:6px solid var(--growth)} .flow.m{border-top:6px solid var(--money)}
+.flow.b{border-top:6px solid transparent;border-image:linear-gradient(90deg,var(--growth) 50%,var(--money) 50%) 1;border-image-slice:1}
+.flow.b{border-top-width:6px;border-left:1px solid var(--line);border-right:1px solid var(--line);border-bottom:1px solid var(--line)}
+.flow h3{margin:0 0 6px;font-size:26px}
+.flow .verdict{margin:0 0 18px}
+.wwwh{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 18px;margin:0 0 20px}
+.wwwh div{font-size:15px;border-top:1px solid var(--line);padding-top:8px}
+.wwwh b{font-family:var(--head);display:block;font-size:15px}
+@media (max-width:560px){.wwwh{grid-template-columns:1fr}}
+
+/* diagram */
+figure{margin:10px 0 26px}
+.diagram{overflow-x:auto;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:12px}
+.diagram svg{display:block;width:100%;min-width:600px;height:auto}
+figcaption{font-size:14px;color:var(--muted);margin-top:8px}
+svg text{font-family:var(--body);fill:var(--ink)}
+.n-g{fill:var(--growth-soft);stroke:var(--growth);stroke-width:1.5}
+.n-m{fill:var(--money-soft);stroke:var(--money);stroke-width:1.5}
+.n-c{fill:var(--surface);stroke:var(--ink);stroke-width:2}
+.a-g{stroke:var(--growth);stroke-width:2.2;fill:none}
+.a-m{stroke:var(--money);stroke-width:2.2;fill:none}
+
+/* math box */
+.math{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:18px 20px;margin:0 0 22px;font-size:15.5px}
+.math .row{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:6px 0}
+.math .row:last-child{border-bottom:none}
+.math .row span:last-child{font-weight:700;text-align:right}
+
+/* template */
+.template{background:var(--ink);color:var(--bg);border-radius:12px;padding:20px 22px;font-size:16px;line-height:1.7;margin:0 0 22px}
+.template mark{background:transparent;color:var(--money-soft);border-bottom:1.5px solid currentColor}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .template mark{color:var(--money)}}
+:root[data-theme="dark"] .template mark{color:var(--money)}
+
+/* glossary */
+.gtools{position:sticky;top:env(safe-area-inset-top,0px);background:var(--bg);padding:12px 0;z-index:2;display:grid;gap:10px}
+.gtools input{width:100%;font:inherit;font-size:16px;padding:12px 14px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink)}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chips button{font:inherit;font-size:14px;font-weight:600;padding:6px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--muted);cursor:pointer}
+.chips button[aria-pressed="true"]{border-color:var(--ink);color:var(--ink)}
+.count{font-size:14px;color:var(--muted)}
+.glist{display:grid;gap:10px;margin-top:6px}
+.term{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:16px 18px}
+.term header{display:flex;flex-wrap:wrap;gap:10px;align-items:center;margin-bottom:6px}
+.term h3{margin:0;font-size:19px}
+.term p{margin:0 0 6px;font-size:15.5px}
+.term .ex{color:var(--muted);font-size:15px;margin:0}
+.term .ex b{color:var(--ink)}
+.empty{color:var(--muted);padding:20px 0}
+
+
+/* plg path */
+.path{list-style:none;padding:0;margin:6px 0 26px;counter-reset:st;display:grid;gap:0}
+.path li{position:relative;padding:0 0 18px 52px;font-size:15.5px}
+.path li::before{counter-increment:st;content:counter(st);position:absolute;left:0;top:0;width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font-family:var(--head);font-weight:700;background:var(--surface);border:2px solid var(--ink)}
+.path li::after{content:"";position:absolute;left:16px;top:36px;bottom:2px;width:2px;background:var(--line)}
+.path li:last-child::after{display:none}
+.path li b{font-family:var(--head);font-size:17px;display:block}
+.path li .tag{margin-top:4px}
+.mnav{display:none}
+@media (max-width:900px){
+  .shell{grid-template-columns:1fr;gap:0;padding:0 20px}
+  nav.toc{display:none}
+  .mnav{display:block;margin:20px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .mnav summary{font-family:var(--head);font-weight:700;cursor:pointer}
+  .mnav ol{padding-left:20px;margin:10px 0 4px} .mnav li{margin:4px 0}
+  main{padding-top:8px}
+}
+footer{margin-top:72px;padding-top:20px;border-top:1px solid var(--line);font-size:14px;color:var(--muted)}
+</style>
+</head>
+<body>
+<div class="shell">
+<nav class="toc" aria-label="Contents">
+  <p>Contents</p>
+  <ol id="tocList">
+    <li><a href="#start">The short answer</a></li>
+    <li><a href="#tell">Ask which number a flow moves</a></li>
+    <li><a href="#journey">Walk the journey stage by stage</a></li>
+    <li><a href="#flows">Sort your three flows</a></li>
+    <li><a href="#loop">Connect growth and money in one loop</a></li>
+    <li><a href="#plg">Let the product do the selling</a></li>
+    <li><a href="#stage">Pick your focus by product age</a></li>
+    <li><a href="#metrics">Pair every metric with a guardrail</a></li>
+    <li><a href="#talk">Describe your work in these terms</a></li>
+    <li><a href="#glossary">Look up a term</a></li>
+  </ol>
+  <button class="theme" id="themeBtn" type="button">Switch light / dark</button>
+</nav>
+
+<main>
+<details class="mnav"><summary>Contents</summary>
+<ol>
+  <li><a href="#start">The short answer</a></li>
+  <li><a href="#tell">Ask which number a flow moves</a></li>
+  <li><a href="#journey">Walk the journey stage by stage</a></li>
+  <li><a href="#flows">Sort your three flows</a></li>
+  <li><a href="#loop">Connect growth and money in one loop</a></li>
+  <li><a href="#plg">Let the product do the selling</a></li>
+    <li><a href="#stage">Pick your focus by product age</a></li>
+  <li><a href="#metrics">Pair every metric with a guardrail</a></li>
+  <li><a href="#talk">Describe your work in these terms</a></li>
+  <li><a href="#glossary">Look up a term</a></li>
+</ol></details>
+
+<header class="hero" id="start">
+  <h1><span class="g">Growth</span> fills the room. <span class="m">Monetization</span> sends the bill.</h1>
+  <p class="lede">A personal wiki on how products grow and make money, told through one fictional app followed from first click to paid team plan. Built to answer one question: are onboarding, subscription and sharing growth work or monetization work?</p>
+  <div class="answer">
+    <h2>The short answer</h2>
+    <ul>
+      <li><b>Onboarding</b><span><span class="tag g">Growth</span> Its job is <em>activation</em>: getting a new user to real value fast. It helps revenue only indirectly, because people who never activate never pay.</span></li>
+      <li><b>Subscription</b><span><span class="tag m">Monetization</span> Its job is <em>conversion</em>: turning a free user into a paying one at the right moment. A good cancel flow also protects retention, which is growth.</span></li>
+      <li><b>Sharing</b><span><span class="tag b">Both</span> Each share can bring in a new user (growth) and pull teammates onto a paid team plan (monetization).</span></li>
+    </ul>
+    <p style="margin:14px 0 0">They are not separate buckets. They are stops on one journey, and each flow hands users to the next one.</p>
+  </div>
+
+  <h3 style="margin-top:36px">Meet the one example we'll use the whole way</h3>
+  <p><strong>Recap</strong> is a made-up AI app that joins sales calls, writes the notes, and drafts the follow-up email. It works like the B2B tools you've designed for. Three people matter:</p>
+  <div class="cast">
+    <div><b>Maya</b>Account executive at a 40-person software company. She uses Recap every day. She is the <em>user</em>.</div>
+    <div><b>Dev</b>Maya's sales manager. He holds the company card and approves tools. He is the <em>buyer</em>.</div>
+    <div><b>Jordan</b>A prospect on Maya's calls. He's never heard of Recap. He is a <em>future user</em>.</div>
+  </div>
+  <p style="font-size:15px;color:var(--muted)">Recap's plans: Free (5 recaps a month), Pro ($20 a month per person, unlimited), Team (Pro plus a shared call library and admin controls). All numbers in this wiki are invented for illustration.</p>
+</header>
+
+<!-- 1 -->
+<section id="tell">
+  <h2>Ask which number a flow moves</h2>
+  <p class="scene">It's Monday product review at Recap. A designer shows a cleaner pricing page and says, "This is our monetization project." The head of product asks one question: "If you're right, which number goes up?" The room goes quiet. Nobody had decided.</p>
+  <div class="rule">
+    <p class="lead">The rule</p>
+    <p><strong>Growth</strong> means more people getting value from the product, more often, for longer. <strong>Monetization</strong> means turning a share of that value into money. You tell them apart by the number a change is meant to move, not by which screen it lives on.</p>
+  </div>
+  <p>Think of a café. Growth is filling the seats and turning first-time visitors into regulars. Monetization is the menu, the prices, and when the bill arrives. A packed café that gives everything away goes broke. A café with perfect prices and empty seats goes broke too. You need both, and they feed each other.</p>
+  <div class="tbl"><table>
+    <thead><tr><th></th><th><span class="tag g">Growth</span></th><th><span class="tag m">Monetization</span></th></tr></thead>
+    <tbody>
+      <tr><td><strong>Question it answers</strong></td><td>Are more people getting value and coming back?</td><td>Are we capturing enough of that value as revenue?</td></tr>
+      <tr><td><strong>Numbers it watches</strong></td><td>Signups, activation rate, retention, shares per user</td><td>Free-to-paid conversion, revenue per user, expansion, revenue churn</td></tr>
+      <tr><td><strong>Recap example</strong></td><td>More reps reach their first recap and keep using it weekly</td><td>More of those reps pay for Pro, and more teams move to Team</td></tr>
+      <tr><td><strong>Typical owner</strong></td><td>Growth or core product team</td><td>Monetization, pricing, or billing team (often with sales)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="vs">
+    <div class="wrong"><h4>✕ Wrong way</h4><p>"I redesigned the pricing page, so it's a monetization project."</p><p>Labels the work by the screen. Nobody knows what success looks like, so nobody can prove it worked.</p></div>
+    <div class="right"><h4>✓ Right way</h4><p>"The pricing page change aims to lift trial-to-paid conversion. That's monetization. I'll also watch 60-day cancellations, because if people upgrade by accident and leave, we hurt retention."</p><p>Labels the work by the number, and names the side effect.</p></div>
+  </div>
+</section>
+
+<!-- 2 -->
+<section id="journey">
+  <h2>Walk the journey stage by stage</h2>
+  <p class="scene">Tuesday, 4 p.m. Jordan opens a follow-up email from a vendor. At the bottom: "Notes by Recap. Get your own free." He clicks. Ten minutes later he has an account. By Friday he's recapped six calls. Two weeks later his manager pays for the whole team.</p>
+  <div class="rule">
+    <p class="lead">The rule</p>
+    <p>Every user moves through the same stages, and every stage leaks some people. Map each flow you design to a stage, then you'll know which number it should move. The classic map is <span class="jargon" title="Acquisition, Activation, Retention, Referral, Revenue">AARRR</span>, nicknamed "pirate metrics" because it sounds like a pirate saying "arrr." It was coined by investor Dave McClure in 2007.</p>
+  </div>
+  <p>A <strong>funnel</strong> is just this path drawn as a shape that narrows: lots of people at the top, fewer at each step. Here is Jordan's path through Recap, with one extra stage, Expansion, that matters a lot in B2B (business-to-business) products.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Stage</th><th>What happens with Recap</th><th>Number to watch</th><th>Bucket</th><th>Your flow</th></tr></thead>
+    <tbody>
+      <tr><td class="step">1. Acquisition</td><td>Jordan clicks the footer on a shared recap and signs up</td><td>New signups; cost to get each one</td><td><span class="tag g">Growth</span></td><td>Share (receiving side)</td></tr>
+      <tr><td class="step">2. Activation</td><td>Jordan connects his calendar and gets his first recap of a real call</td><td>% of signups who reach a first recap within 24 hours</td><td><span class="tag g">Growth</span></td><td>Onboarding</td></tr>
+      <tr><td class="step">3. Retention</td><td>Jordan keeps using it every week</td><td>% still active in week 4, week 8</td><td><span class="tag g">Growth</span></td><td>Core product, habits</td></tr>
+      <tr><td class="step">4. Referral</td><td>Jordan shares a recap with a teammate and a client</td><td>Shares per active user; signups from shared links</td><td><span class="tag g">Growth</span></td><td>Share (sending side)</td></tr>
+      <tr><td class="step">5. Revenue</td><td>Jordan hits 5 free recaps and upgrades to Pro</td><td>Free-to-paid conversion rate; revenue per user</td><td><span class="tag m">Monetization</span></td><td>Subscription</td></tr>
+      <tr><td class="step">6. Expansion</td><td>His manager moves 8 reps onto the Team plan</td><td>Seats added; net revenue retention</td><td><span class="tag m">Monetization</span></td><td>Share + Subscription</td></tr>
+    </tbody>
+  </table></div>
+  <div class="vs">
+    <div class="wrong"><h4>✕ Wrong way</h4><p>Revenue is flat, so the team redesigns the upgrade screen. But only 20% of signups ever reach a first recap. They're polishing the exit of a room most people never enter.</p></div>
+    <div class="right"><h4>✓ Right way</h4><p>Find the stage with the biggest leak first. If activation is the leak, fix onboarding, even when the goal is revenue. More activated users means more people who will ever see the upgrade screen.</p></div>
+  </div>
+</section>
+
+<!-- 3 -->
+<section id="flows">
+  <h2>Sort your three flows</h2>
+  <p>Each flow below gets the same treatment: a scene, then who, where, what and how, then the wrong and right versions. The colored bar at the top shows its main bucket.</p>
+
+  <article class="flow g">
+    <h3>Onboarding</h3>
+    <p class="verdict"><span class="tag g">Growth</span> Main job: activation. Side effect: more people eligible to pay.</p>
+    <p class="scene">Maya signs up at 8:55. Her demo call starts at 9:00. Recap greets her with a six-screen tour of features, then asks her company size and job title. At 8:59 she closes the tab. Her 9:00 call happens without Recap, and she never comes back.</p>
+    <div class="rule"><p class="lead">The rule</p><p>Onboarding's only job is to get a new user to the <strong>aha moment</strong> (the instant they feel the product's value for themselves) as fast as possible. The time it takes is called <strong>time to value</strong>. Anything that doesn't shorten it waits until later.</p></div>
+    <div class="wwwh">
+      <div><b>Who</b>A brand-new free user like Maya, often in a hurry</div>
+      <div><b>Where</b>The first session, right after signup, on web</div>
+      <div><b>What</b>Connect her calendar so Recap can join her next call</div>
+      <div><b>How</b>One step, one button, the next real meeting already picked</div>
+    </div>
+    <div class="vs">
+      <div class="wrong"><h4>✕ Wrong way</h4><ul><li>Six-screen feature tour</li><li>Asks company size, role, goals up front</li><li>"Try Pro free!" banner on screen two</li><li>Success measured as "finished the tour"</li></ul></div>
+      <div class="right"><h4>✓ Right way</h4><ul><li>"Connect your calendar and we'll join your 9:00 call"</li><li>First recap lands in her inbox by 9:35</li><li>Profile questions asked later, when they unlock something</li><li>Success measured as "got a first recap within 24 hours"</li></ul></div>
+    </div>
+  </article>
+
+  <article class="flow m">
+    <h3>Subscription</h3>
+    <p class="verdict"><span class="tag m">Monetization</span> Main job: conversion. Side effect: a fair cancel flow protects retention.</p>
+    <p class="scene">It's Maya's sixth call this month. She's on the free plan's limit of five. The call ends, and instead of her notes she gets a full-screen wall: "Upgrade to continue." No preview, no context. She has no company card. She screenshots it to Dev with "do we need this?" Dev ignores it.</p>
+    <div class="rule"><p class="lead">The rule</p><p>Put the upgrade ask at the moment the user is feeling the value, not before and not long after. Price on something that tracks value. And in B2B, remember the <strong>user isn't always the buyer</strong>: give Maya an easy way to get Dev to pay.</p></div>
+    <div class="wwwh">
+      <div><b>Who</b>Maya (active free user at her limit) and Dev (who pays)</div>
+      <div><b>Where</b>In the product at the limit; the billing page; the cancel flow</div>
+      <div><b>What</b>Choose a plan, pay, or ask her manager to approve</div>
+      <div><b>How</b>A <span class="jargon" title="An upgrade message shown at the exact moment it's relevant, instead of a generic button">contextual upgrade prompt</span> plus a "send to my manager" path</div>
+    </div>
+    <div class="vs">
+      <div class="wrong"><h4>✕ Wrong way</h4><ul><li>Generic "Upgrade" button in the nav from day one</li><li>Hard wall that hides the recap she just made</li><li>Only option is "enter your card"</li><li>Cancelling takes five screens and a phone call</li></ul></div>
+      <div class="right"><h4>✓ Right way</h4><ul><li>"3 of 5 free recaps used" shown early, so the limit isn't a surprise</li><li>At the limit: the recap preview plus "Unlock with Pro, $20/month"</li><li>"Ask Dev to add you" sends him the recap and a one-click approve link</li><li>Cancel offers "pause for a month" and then cancels cleanly</li></ul></div>
+    </div>
+  </article>
+
+  <article class="flow b">
+    <h3>Share with others</h3>
+    <p class="verdict"><span class="tag b">Both</span> Main jobs: bring in new users (growth) and pull teammates onto paid plans (monetization).</p>
+    <p class="scene">After her call with Jordan, Maya wants to send him the notes and loop in Dev. She copies the text, pastes it into Gmail, and hits send. Jordan gets a plain email. Dev gets a forward. Recap did all the work and got zero credit, zero new users, zero signal that this team needs a shared plan.</p>
+    <div class="rule"><p class="lead">The rule</p><p>Make sharing part of the job the user already has to do, then let the person receiving it get value before you ask them for anything. Done well, each share starts a <strong>growth loop</strong>: one user's action brings in the next user, who does the same action again.</p></div>
+    <div class="wwwh">
+      <div><b>Who</b>Sender: Maya. Receivers: Jordan (outside, future user) and Dev (inside, buyer)</div>
+      <div><b>Where</b>The screen right after a call ends, and on each recap page</div>
+      <div><b>What</b>Send a link to the recap with the right access level</div>
+      <div><b>How</b>"Share with attendees" pre-filled from the calendar invite; recipients can read without logging in</div>
+    </div>
+    <div class="vs">
+      <div class="wrong"><h4>✕ Wrong way</h4><ul><li>"Invite friends, get a month free" buried in Settings</li><li>Recipients must create an account to read the notes</li><li>No signal back to Recap about who shares with whom</li></ul></div>
+      <div class="right"><h4>✓ Right way</h4><ul><li>One click after the call: "Send recap to Jordan and Dev"</li><li>Jordan reads a clean page with a quiet "Made with Recap, get yours free"</li><li>When 3+ people on one company domain share, Dev sees "Your team has 4 Recap users. Move them to Team?"</li></ul></div>
+    </div>
+  </article>
+
+  <div class="tbl"><table>
+    <thead><tr><th>Flow</th><th>Main bucket</th><th>Stage it serves</th><th>Primary number</th><th>Where it touches the other bucket</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Onboarding</strong></td><td><span class="tag g">Growth</span></td><td>Activation</td><td>% reaching first recap in 24h</td><td>Only activated users ever convert to paid</td></tr>
+      <tr><td><strong>Subscription</strong></td><td><span class="tag m">Monetization</span></td><td>Revenue</td><td>Free-to-paid conversion</td><td>Pushy paywalls and hard cancels hurt retention</td></tr>
+      <tr><td><strong>Share</strong></td><td><span class="tag b">Both</span></td><td>Referral, Acquisition, Expansion</td><td>Signups from shared links; seats added</td><td>Cheap new users lower the cost of growth</td></tr>
+    </tbody>
+  </table></div>
+</section>
+
+<!-- 4 -->
+<section id="loop">
+  <h2>Connect growth and money in one loop</h2>
+  <p class="scene">Dev's CEO asks Recap's founder a blunt question on a sales call: "Why should I believe you'll be around in two years?" The founder doesn't talk about features. She talks about a loop: reps share recaps, recipients sign up, some of them pay, and that money builds better AI that makes reps share even more.</p>
+  <div class="rule">
+    <p class="lead">The rule</p>
+    <p>Growth creates value for users. Monetization captures part of that value as money. That money pays for more growth. Draw your product as a loop, not a straight line, and you'll see that a change to one flow ripples through the others.</p>
+  </div>
+  <figure>
+    <div class="diagram">
+      <svg viewBox="0 0 760 330" role="img" aria-labelledby="loopT loopD">
+        <title id="loopT">Recap's growth loop and money loop</title>
+        <desc id="loopD">Two loops share a center node, active reps getting value. The green growth loop: share recaps, recipients see value and sign up, activate on first call, back to active reps. The gold money loop: hit limit and upgrade, revenue, reinvest in better AI and marketing, back to active reps.</desc>
+        <defs>
+          <marker id="ag" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--growth)"/></marker>
+          <marker id="am" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0,0 L10,5 L0,10 z" fill="var(--money)"/></marker>
+        </defs>
+        <!-- growth loop arrows -->
+        <path class="a-g" d="M300,140 C250,70 210,60 185,62" marker-end="url(#ag)"/>
+        <path class="a-g" d="M95,90 C55,130 55,190 92,232" marker-end="url(#ag)"/>
+        <path class="a-g" d="M190,268 C230,272 265,240 302,198" marker-end="url(#ag)"/>
+        <!-- money loop arrows -->
+        <path class="a-m" d="M460,140 C510,70 550,60 575,62" marker-end="url(#am)"/>
+        <path class="a-m" d="M665,90 C705,130 705,190 668,232" marker-end="url(#am)"/>
+        <path class="a-m" d="M570,268 C530,272 495,240 458,198" marker-end="url(#am)"/>
+        <!-- center -->
+        <rect class="n-c" x="290" y="132" width="180" height="70" rx="35"/>
+        <text x="380" y="162" text-anchor="middle" font-weight="700" font-size="16">Active reps</text>
+        <text x="380" y="182" text-anchor="middle" font-size="13">getting value weekly</text>
+        <!-- growth nodes -->
+        <rect class="n-g" x="60" y="40" width="130" height="50" rx="10"/>
+        <text x="125" y="62" text-anchor="middle" font-size="13.5" font-weight="700">Share recaps</text>
+        <text x="125" y="79" text-anchor="middle" font-size="12">with clients, team</text>
+        <rect class="n-g" x="18" y="140" width="128" height="56" rx="10"/>
+        <text x="82" y="164" text-anchor="middle" font-size="13.5" font-weight="700">Recipients</text>
+        <text x="82" y="181" text-anchor="middle" font-size="12">see value, sign up</text>
+        <rect class="n-g" x="60" y="240" width="130" height="50" rx="10"/>
+        <text x="125" y="262" text-anchor="middle" font-size="13.5" font-weight="700">Activate</text>
+        <text x="125" y="279" text-anchor="middle" font-size="12">first real recap</text>
+        <!-- money nodes -->
+        <rect class="n-m" x="570" y="40" width="130" height="50" rx="10"/>
+        <text x="635" y="62" text-anchor="middle" font-size="13.5" font-weight="700">Hit limit</text>
+        <text x="635" y="79" text-anchor="middle" font-size="12">upgrade or add seats</text>
+        <rect class="n-m" x="614" y="140" width="128" height="56" rx="10"/>
+        <text x="678" y="164" text-anchor="middle" font-size="13.5" font-weight="700">Revenue</text>
+        <text x="678" y="181" text-anchor="middle" font-size="12">Pro and Team plans</text>
+        <rect class="n-m" x="570" y="240" width="130" height="50" rx="10"/>
+        <text x="635" y="262" text-anchor="middle" font-size="13.5" font-weight="700">Reinvest</text>
+        <text x="635" y="279" text-anchor="middle" font-size="12">better AI, marketing</text>
+        <text x="190" y="318" text-anchor="middle" font-size="13" fill="var(--growth)" style="fill:var(--growth)" font-weight="700">Growth loop</text>
+        <text x="570" y="318" text-anchor="middle" font-size="13" style="fill:var(--money)" font-weight="700">Money loop</text>
+      </svg>
+    </div>
+    <figcaption>Both loops run through the same center. Hurt the center (fewer active, happy reps) and both loops slow down.</figcaption>
+  </figure>
+
+  <h3>Check the loop with unit economics</h3>
+  <p><strong>Unit economics</strong> means the money math for a single customer: how much they bring in over their life versus how much it cost to get them. Two terms do most of the work:</p>
+  <p><strong>LTV</strong> (lifetime value) is the total revenue you expect from one customer before they leave. <strong>CAC</strong> (customer acquisition cost) is what you spent to win that one paying customer, such as ads, sales time, and free usage.</p>
+  <div class="math">
+    <div class="row"><span>Pro price</span><span>$20 / month</span></div>
+    <div class="row"><span>Average paying rep stays</span><span>15 months</span></div>
+    <div class="row"><span>LTV (20 × 15, ignoring costs)</span><span>$300</span></div>
+    <div class="row"><span>Ads cost per signup</span><span>$40</span></div>
+    <div class="row"><span>1 in 5 signups pays, so CAC per paying rep</span><span>$200</span></div>
+    <div class="row"><span>LTV : CAC from ads</span><span>1.5 : 1 (thin)</span></div>
+    <div class="row"><span>Signup from a shared recap costs about</span><span>$0</span></div>
+  </div>
+  <p>A widely used rule of thumb says LTV should be about three times CAC for a healthy business. Recap's ads are under that bar. Shared recaps bring users in almost free. That's why the share flow is a money lever as well as a growth lever: it makes every paying customer cheaper to get.</p>
+  <div class="vs">
+    <div class="wrong"><h4>✕ Wrong way</h4><p>To hit a revenue target, Recap cuts the free plan to 1 recap. Conversion jumps this month. But fewer people activate, fewer share, and next quarter's signups drop. The money loop ate the growth loop.</p></div>
+    <div class="right"><h4>✓ Right way</h4><p>Set the free limit so users reach real value (a few recaps of real calls), then ask. Track conversion and signups from shares together, so a revenue win can't quietly starve growth.</p></div>
+  </div>
+</section>
+
+<!-- PLG -->
+<section id="plg">
+  <h2>Let the product do the selling</h2>
+  <p class="scene">Two versions of Recap launch on the same day. In version A, Maya sees an ad, fills in a "Book a demo" form, and waits three days for a salesperson to call. The demo is Thursday; she has forgotten why she was curious. In version B, Maya clicks "Try free," connects her calendar, and her 9:00 call is recapped by 9:35. Nobody from Recap has spoken to her, and she's already hooked.</p>
+  <div class="rule">
+    <p class="lead">The rule</p>
+    <p><strong>Product-led growth (PLG)</strong> means the product itself does the jobs a sales team used to do: it attracts people, shows them the value, convinces them to pay, and spreads inside their company. The user tries before anyone sells. The opposite is <strong>sales-led growth</strong>, where salespeople find customers, run demos, and negotiate contracts before anyone touches the product.</p>
+  </div>
+  <p>Think of a bakery that hands out free samples at the door versus one that makes you book a tasting appointment. The sample does the selling in five seconds. PLG is the free sample, built into the product. Well-known PLG companies include Slack, Figma, Zoom, Notion and Calendly: most people met these tools because someone shared a link with them, not because a salesperson called.</p>
+
+  <h3>Follow one rep through a PLG motion</h3>
+  <p>A <strong>motion</strong> is just the repeatable path a company uses to win customers. Here is Recap's PLG motion, step by step. Notice that your three flows each own a step.</p>
+  <ol class="path">
+    <li><b>Discover through use, not ads</b>Jordan reads a recap Maya shared with him and sees "Made with Recap, get yours free." <span class="tag g">Growth</span> <span style="color:var(--muted)">Your Share flow</span></li>
+    <li><b>Sign up without talking to anyone</b>No demo form, no credit card. One click with his work Google account. This is called <strong>self-serve</strong>: the customer does it alone. <span class="tag g">Growth</span></li>
+    <li><b>Reach value in the first session</b>He connects his calendar and gets his first recap the same morning. <span class="tag g">Growth</span> <span style="color:var(--muted)">Your Onboarding flow</span></li>
+    <li><b>Hit a natural limit and pay alone</b>On recap 6 he sees a preview plus "Unlock with Pro, $20/month" and pays with his own card in under a minute. <span class="tag m">Monetization</span> <span style="color:var(--muted)">Your Subscription flow</span></li>
+    <li><b>Spread inside the company</b>He shares recaps with three teammates. They sign up. Recap notices four users on one company email domain and shows his manager "Move your team to the Team plan." <span class="tag b">Both</span> <span style="color:var(--muted)">Share + Subscription</span></li>
+    <li><b>Bring in sales only when it's worth it</b>When 40 reps at the same company are active, a Recap salesperson reaches out about security reviews and a yearly contract. This hybrid is called <strong>product-led sales</strong>: usage data tells sales exactly who to call. <span class="tag m">Monetization</span></li>
+  </ol>
+
+  <div class="tbl"><table>
+    <thead><tr><th></th><th>Sales-led Recap</th><th>Product-led Recap</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Who buys first</strong></td><td>Dev, the manager, after a demo</td><td>Maya, the rep, after using it</td></tr>
+      <tr><td><strong>First touch</strong></td><td>"Book a demo" form</td><td>"Try free" button or a shared recap</td></tr>
+      <tr><td><strong>Time to value</strong></td><td>Days to weeks</td><td>Minutes</td></tr>
+      <tr><td><strong>Who convinces</strong></td><td>A salesperson's pitch</td><td>The product's own results</td></tr>
+      <tr><td><strong>How it spreads</strong></td><td>Sales closes the next company</td><td>Users share with teammates and clients</td></tr>
+      <tr><td><strong>Cost to win a customer</strong></td><td>High (sales salaries, long cycles)</td><td>Low for small accounts, sales added for big ones</td></tr>
+      <tr><td><strong>What design must get right</strong></td><td>The demo and the admin setup</td><td>Onboarding, upgrade moments, and sharing</td></tr>
+    </tbody>
+  </table></div>
+
+  <h3>Why PLG ties growth and money together</h3>
+  <p>In a sales-led company, growth and monetization are often split between marketing and sales. In a PLG company, the same screens do both jobs. The onboarding flow that activates Jordan is also the first step of the sale. The share link that brings in a new user is also the start of a team upgrade. That's why your work on onboarding, subscription and sharing felt hard to file under one label: in a PLG product, those flows are the sales team.</p>
+  <p>Usage also replaces guesswork. A free user whose behavior shows buying intent is called a <strong>product-qualified lead (PQL)</strong>. "Four reps at one company each used all five free recaps" is a far stronger signal than "someone downloaded a whitepaper."</p>
+
+  <div class="vs">
+    <div class="wrong"><h4>✕ Wrong way</h4><p>Recap adds a free plan but keeps everything else sales-led. Signup asks for phone number and company size. Upgrading means "Contact sales." Sharing requires the recipient to make an account first.</p><p>This is "freemium in name only": the free plan exists, but every step still waits on a human.</p></div>
+    <div class="right"><h4>✓ Right way</h4><p>Every step a rep needs can be done alone: try free, reach value in one session, pay with a card at the limit, share without friction. Sales steps in only when usage shows a large team that needs contracts, security reviews or custom pricing.</p><p>The product carries small customers all the way; humans help with big ones.</p></div>
+  </div>
+
+  <h3>Check whether PLG fits before choosing it</h3>
+  <p>PLG works when one person can try the product alone and feel value fast. It struggles when value needs heavy setup, many approvals, or company-wide data before anything works.</p>
+  <div class="vs">
+    <div class="wrong"><h4>✕ Poor fit for PLG</h4><p>A version of Recap that only works after IT connects the company's phone system, legal approves recording policies, and an admin imports the whole sales team. No single rep can get value alone, so a free signup button leads nowhere.</p></div>
+    <div class="right"><h4>✓ Good fit for PLG</h4><p>Recap as described here: one rep, one calendar connection, value on the next call. Individual use is useful on its own, and gets more useful as teammates join.</p></div>
+  </div>
+</section>
+
+<!-- 5 -->
+<section id="stage">
+  <h2>Pick your focus by product age</h2>
+  <p class="scene">Picture Recap three times. At six months old, the founders call every user who stopped using it. At two years, the team obsesses over share links. At five years, a pricing team runs tests on the Team plan while sales chases big accounts. Same product, three very different to-do lists.</p>
+  <div class="rule">
+    <p class="lead">The rule</p>
+    <p>Fix things in order: first make people stay, then bring more people in, then charge them well. Charging well for a product people leave is like pricing seats in a café with no floor. The milestone that unlocks the next stage is <strong>product-market fit</strong>: the point where a clear group of users keeps coming back without being pushed.</p>
+  </div>
+  <div class="tbl"><table>
+    <thead><tr><th>Product age</th><th>Main question</th><th>Recap's focus</th><th>Which of your flows matters most</th></tr></thead>
+    <tbody>
+      <tr><td><strong>New</strong> (searching for fit)</td><td>Do people come back on their own?</td><td>Activation and week-4 retention</td><td>Onboarding</td></tr>
+      <tr><td><strong>Growing</strong></td><td>How do we reach many more of the right people?</td><td>Growth loops, referral, team adoption</td><td>Share</td></tr>
+      <tr><td><strong>Mature</strong></td><td>How do we earn more from people who already love it?</td><td>Pricing tiers, upgrades, expansion, lowering churn</td><td>Subscription and Share (expansion)</td></tr>
+    </tbody>
+  </table></div>
+  <div class="vs">
+    <div class="wrong"><h4>✕ Wrong way</h4><p>Six-month-old Recap spends a quarter testing three pricing tiers. Week-4 retention is 15% and falling. They're pricing a product people haven't decided to keep.</p></div>
+    <div class="right"><h4>✓ Right way</h4><p>Look at the <strong>retention curve</strong> (the share of users still active each week after signup). Once it flattens instead of sliding to zero, you've found people who stay. Then invest in loops, and then in pricing.</p></div>
+  </div>
+</section>
+
+<!-- 6 -->
+<section id="metrics">
+  <h2>Pair every metric with a guardrail</h2>
+  <p class="scene">The share team makes "send to all attendees" the default after every call. Shares jump 40% in a week. The team celebrates. Two weeks later, Jordan's company marks Recap emails as spam because every rep's every call was blasting notes to everyone.</p>
+  <div class="rule">
+    <p class="lead">The rule</p>
+    <p>Choose one <strong>north star metric</strong>, the single number that best shows users getting real value. Break it into <strong>input metrics</strong> that each team can move. Then give each input a <strong>guardrail</strong> (also called a counter-metric): a number that should not get worse while you push the main one.</p>
+  </div>
+  <p>A good north star for Recap could be <em>weekly recaps read by someone other than the person who made them</em>. It only rises when reps use Recap on real calls and the notes are useful enough to send, so it captures value and spread in one number.</p>
+  <div class="tbl"><table>
+    <thead><tr><th>Flow</th><th>Success metric (push this up)</th><th>Guardrail (don't let this get worse)</th><th>What the guardrail catches</th></tr></thead>
+    <tbody>
+      <tr><td><strong>Onboarding</strong></td><td>% of signups with a first recap in 24h</td><td>Week-4 retention</td><td>A rushed setup that gets a first recap but skips what makes it stick</td></tr>
+      <tr><td><strong>Subscription</strong></td><td>Free-to-paid conversion</td><td>Refund rate and 60-day cancellations</td><td>People tricked or pressured into paying who then leave angry</td></tr>
+      <tr><td><strong>Share</strong></td><td>Signups from shared recaps</td><td>Recipient unsubscribe and spam rates</td><td>Sharing that feels like spam and damages the brand</td></tr>
+    </tbody>
+  </table></div>
+  <div class="vs">
+    <div class="wrong"><h4>✕ Wrong way</h4><p>Report "Signups up 30%!" That's a <strong>vanity metric</strong>: a number that looks good but doesn't prove anyone got value. Signups can rise from one viral tweet and vanish a week later.</p></div>
+    <div class="right"><h4>✓ Right way</h4><p>Report "Activated signups up 18%, week-4 retention held at 42%." One number proves the win, the other proves you didn't break anything to get it.</p></div>
+  </div>
+</section>
+
+<!-- 7 -->
+<section id="talk">
+  <h2>Describe your work in these terms</h2>
+  <p class="scene">A senior design interview. The hiring manager says, "Tell me about the onboarding redesign." You have four minutes. She's listening for one thing: do you know why the business cared?</p>
+  <div class="rule">
+    <p class="lead">The rule</p>
+    <p>Name the stage, the number, and the link to the business. Every flow you've designed connects to growth or money through a chain. Say the chain out loud.</p>
+  </div>
+  <div class="vs">
+    <div class="wrong"><h4>✕ Wrong way</h4><p>"I redesigned onboarding to be cleaner and more intuitive. I reduced steps and improved the visual hierarchy. Users found it easier."</p><p>Describes the screen. No stage, no number, no reason the company paid for it.</p></div>
+    <div class="right"><h4>✓ Right way</h4><p>"Onboarding was our biggest activation leak. Most signups never reached a first recap. I cut setup to one step: connect your calendar, we join your next call. Time to first recap fell, activation rose, and because only activated users ever upgrade, it fed directly into paid conversion. Retention held steady, which was our guardrail."</p></div>
+  </div>
+  <p>A fill-in template that works for any of your three flows:</p>
+  <div class="template">I redesigned the <mark>flow</mark> for <mark>who</mark> at the <mark>stage</mark> of the journey. The goal was to move <mark>success metric</mark>, which mattered because <mark>link to growth or revenue</mark>. We shipped <mark>key change</mark>. <mark>Metric</mark> moved from <mark>before</mark> to <mark>after</mark> over <mark>time window</mark>, while <mark>guardrail</mark> held.</div>
+  <p>Only fill in numbers you can defend. If an interviewer asks how it was measured, be ready to name the baseline period, the measurement window, and who owned the data.</p>
+</section>
+
+<!-- 8 -->
+<section id="glossary">
+  <h2>Look up a term</h2>
+  <p>Every buzzword you're likely to hear, in plain words, each with a Recap example. Search, or filter by bucket.</p>
+  <div class="gtools">
+    <input id="q" type="search" placeholder="Search terms, like churn or PLG" aria-label="Search glossary">
+    <div class="chips" role="group" aria-label="Filter by bucket">
+      <button type="button" data-f="all" aria-pressed="true">All</button>
+      <button type="button" data-f="g" aria-pressed="false">Growth</button>
+      <button type="button" data-f="m" aria-pressed="false">Monetization</button>
+      <button type="button" data-f="b" aria-pressed="false">Both</button>
+      <button type="button" data-f="f" aria-pressed="false">Frameworks and metrics</button>
+    </div>
+    <div class="count" id="count" aria-live="polite"></div>
+  </div>
+  <div class="glist" id="glist"></div>
+</section>
+
+<footer>Personal wiki for Sky. Recap and all its numbers are invented for teaching. Benchmarks like the 3:1 LTV to CAC ratio are common rules of thumb, not laws.</footer>
+</main>
+</div>
+
+<script>
+const T = [
+ ["Product growth","g","Increasing how many people get value from a product, how often, and for how long.","More reps recapping more real calls every week."],
+ ["Monetization","m","How a product turns the value it creates into revenue: what you charge for, how much, and when you ask.","Free, Pro and Team plans, and when Maya is asked to upgrade."],
+ ["Funnel","f","The step-by-step path users take, drawn as a shape that narrows because some people drop off at each step.","Visit, sign up, first recap, weekly use, upgrade."],
+ ["AARRR (pirate metrics)","f","Five stages to check where users leak: Acquisition, Activation, Retention, Referral, Revenue.","Used to spot that Recap's biggest leak is activation, not pricing."],
+ ["Acquisition","g","Getting new people to sign up or try the product.","Jordan clicks the footer on a shared recap and makes an account."],
+ ["Activation","g","The first time a new user actually gets the core value, not just signs up.","Jordan receives his first recap of a real sales call."],
+ ["Aha moment","g","The instant a user feels the product's value for themselves.","Reading clean notes from a call you didn't have to write up."],
+ ["Time to value (TTV)","g","How long it takes from signup to the aha moment. Shorter is better.","From 'Create account' to first recap in the inbox: ideally under an hour."],
+ ["Onboarding","g","The first-run experience that gets a new user set up and to value.","One step: connect your calendar, and Recap joins your next call."],
+ ["Retention","g","The share of users who keep coming back over time.","Of reps who signed up in March, 42% still use Recap in week 4."],
+ ["Retention curve","g","A chart of the percent of users still active each week after signup. Healthy products flatten out instead of sliding to zero.","Recap's curve drops fast in week 1, then levels off around 40%."],
+ ["Cohort","f","A group of users who started in the same period, tracked together so you can compare groups fairly.","The 'March signups' cohort versus the 'April signups' cohort after the new onboarding."],
+ ["Churn","b","Users or paying customers who leave in a given period. Churn rate is the percent who leave.","5 of 100 Pro reps cancel this month: 5% monthly churn."],
+ ["Voluntary vs. involuntary churn","m","Voluntary: the customer chooses to cancel. Involuntary: payment fails and they drop off without deciding to leave.","Maya's expired card silently ends her Pro plan: involuntary churn."],
+ ["Dunning","m","Retrying failed payments and reminding customers to update their card, to stop involuntary churn.","'Your card didn't go through. Update it to keep unlimited recaps.'"],
+ ["Reactivation (resurrection)","g","Bringing back users who stopped using the product.","A note to lapsed reps: 'You have 3 calls tomorrow. Want Recap to join?'"],
+ ["Engagement","g","How much and how often people use the product. A category, so always name the specific action.","Recaps viewed per rep per week."],
+ ["DAU / MAU (stickiness)","g","Daily active users divided by monthly active users. Shows how many monthly users come back daily.","Reps who use Recap daily out of those who use it monthly."],
+ ["Habit loop","g","Trigger, action, reward, repeated until the behavior becomes automatic.","Calendar event (trigger), Recap joins (action), notes in inbox (reward)."],
+ ["Referral","g","Users bringing in other users, on purpose or as a side effect of using the product.","Maya sends a recap to Jordan, who then signs up."],
+ ["Viral loop","g","A cycle where using the product naturally exposes it to new people, who start using it too.","Every shared recap carries 'Made with Recap', bringing in recipients."],
+ ["K-factor (viral coefficient)","g","The average number of new users each user brings in. Above 1, growth feeds itself.","If 10 reps bring in 4 new reps, K = 0.4."],
+ ["Network effect","g","When a product gets more valuable as more people use it.","Team plan: more reps means a bigger shared library of call notes to learn from."],
+ ["Growth loop","g","A system where the output of one user's action becomes the input that brings in the next user. Unlike a funnel, it compounds.","Rep records call, shares recap, recipient signs up, records calls, shares again."],
+ ["Flywheel","b","A loop where each part speeds up the others, so momentum builds over time.","More users, more shares, more revenue, better AI, more users."],
+ ["Word of mouth","g","People recommending the product on their own, without a built-in mechanism.","A rep tells a friend at another company about Recap over lunch."],
+ ["Product-market fit (PMF)","f","The point where a clear group of users keeps coming back and would be upset to lose the product.","Recap's retention curve flattens for B2B account executives."],
+ ["Product-led growth (PLG)","b","A model where the product itself drives signups, conversion and expansion, instead of salespeople doing most of it.","Reps sign up free, love it, and pull their managers into paying."],
+ ["Self-serve","b","Customers can sign up, start using, and pay without talking to anyone at the company.","Jordan signs up and buys Pro with his own card, no demo needed."],
+ ["Product-led sales (PLS)","b","A mix of PLG and sales: the product brings users in, and usage data tells salespeople which accounts to contact.","Sales calls the company where 40 reps already use Recap."],
+ ["Motion (go-to-market motion)","f","The repeatable path a company uses to win customers, such as product-led or sales-led.","Recap's motion: shared recap, free signup, self-serve upgrade, team expansion."],
+ ["Sales-led growth (SLG)","b","A model where salespeople find, pitch and close customers, usually for larger deals.","Recap's sales team negotiates a 500-seat contract with a big company."],
+ ["Product-qualified lead (PQL)","b","A free user whose behavior shows they're likely to buy, so sales or upgrade prompts focus on them.","Four reps at one company each made 5 recaps this month: a PQL for Team."],
+ ["User vs. buyer","m","In B2B, the person who uses the product often isn't the one who pays. Design for both.","Maya uses Recap; Dev approves the spend."],
+ ["Freemium","m","A free plan that's useful forever, with paid plans for more.","Recap Free: 5 recaps a month, no time limit."],
+ ["Free trial","m","Full access for a limited time, then pay or lose access. Opt-in trials need no card; opt-out trials take a card up front and charge when the trial ends.","14 days of Pro free, then $20 a month."],
+ ["Reverse trial","m","New users start with paid features free for a while, then drop to the free plan unless they upgrade. They feel what they'd lose.","New reps get Pro for 14 days, then fall back to 5 recaps a month."],
+ ["Paywall","m","The point where the product asks for payment to continue. A hard paywall blocks use; a soft paywall limits it or shows a preview.","At recap 6, Maya sees a preview and an upgrade prompt."],
+ ["Contextual upgrade prompt","m","An upgrade message shown at the exact moment it's relevant, instead of a generic button.","'This was your 5th recap. Pro keeps them unlimited.'"],
+ ["Conversion rate","m","The percent of people who take a target step. Free-to-paid conversion is the most common in monetization.","8 of every 100 free reps upgrade to Pro: 8% free-to-paid."],
+ ["Pricing tiers","m","Different plans at different prices, each for a different kind of customer.","Free for trying, Pro for one rep, Team for a sales team."],
+ ["Value metric","m","The unit you charge by. Good ones grow as the customer gets more value.","Recaps per month on Free, seats on Team."],
+ ["Seat-based pricing","m","Charging per person who uses the product.","Team plan: $20 per rep per month."],
+ ["Usage-based pricing","m","Charging by how much the product is used.","A version of Recap that charges per hour of call recorded."],
+ ["Willingness to pay","m","The most a customer would pay before deciding it isn't worth it.","Reps might pay $20 themselves; managers might pay $40 per seat for team insights."],
+ ["Upsell","m","Moving a customer to a bigger or more expensive plan.","Maya moves from Free to Pro."],
+ ["Cross-sell","m","Selling a different, related product to an existing customer.","Offering Recap's separate 'deal coaching' add-on to Team customers."],
+ ["Expansion revenue","m","Extra revenue from existing customers through more seats, upgrades or add-ons.","Dev's team grows from 3 to 8 seats."],
+ ["Land and expand","m","Win a small foothold in a company first, then grow inside it.","One rep starts on Pro; six months later the whole sales floor is on Team."],
+ ["ARPU / ARPA","m","Average revenue per user (or per account). Total revenue divided by users or accounts.","$40,000 a month from 2,000 paying reps: ARPU is $20."],
+ ["MRR / ARR","m","Monthly or annual recurring revenue: the predictable subscription income per month or year.","2,000 reps × $20 = $40,000 MRR, or $480,000 ARR."],
+ ["Net revenue retention (NRR)","m","Revenue kept from last year's customers this year, counting upgrades and subtracting cancellations. Over 100% means existing customers are growing.","Last year's customers paid $100k; this year they pay $115k: NRR 115%."],
+ ["Lifetime value (LTV)","m","Total revenue expected from one customer before they leave.","$20 a month × 15 months = $300."],
+ ["Customer acquisition cost (CAC)","b","What it costs to win one paying customer: ads, sales time, free usage.","$40 per signup from ads, 1 in 5 pay: $200 CAC."],
+ ["LTV : CAC ratio","b","Lifetime value divided by acquisition cost. About 3 to 1 is a common healthy target.","$300 / $200 = 1.5, so Recap's ads are too expensive."],
+ ["Payback period","m","How many months of revenue it takes to earn back what you spent to get a customer.","$200 CAC ÷ $20 a month = 10 months."],
+ ["Unit economics","m","The money math for a single customer: what they bring in versus what they cost.","Does one Pro rep earn back their CAC plus AI processing costs?"],
+ ["Gross margin","m","Revenue left after the direct cost of serving the customer.","Pro earns $20; AI transcription costs $6 per rep; margin is 70%."],
+ ["Leaky bucket","b","Pouring new users into a product that loses them faster than you can fill it. Fix retention before buying growth.","Recap spends on ads while 85% of signups vanish in week 1."],
+ ["North star metric","f","The single number that best shows users getting real value and the business succeeding.","Weekly recaps read by someone other than their creator."],
+ ["Input metrics","f","Smaller numbers that drive the north star, each owned by a team.","First-recap rate (onboarding), shares per rep (share team)."],
+ ["Guardrail (counter-metric)","f","A number that must not get worse while you push your main metric.","Recipient spam rate while pushing shares."],
+ ["Vanity metric","f","A number that looks good but doesn't prove value or guide decisions.","Total signups ever, or app downloads."],
+ ["A/B test","f","Showing two versions to random groups of users and comparing results.","Half of free reps see the limit counter early, half don't."],
+ ["Dark pattern","b","A design that tricks users into doing something they didn't mean to. Often lifts short-term numbers and destroys trust.","Hiding the cancel button inside five screens."],
+ ["Cancellation flow / save offer","b","The steps when someone cancels, often with an alternative like a pause or discount.","'Pause Pro for a month instead?'"],
+ ["Growth hacking","g","A buzzword for fast, scrappy experiments aimed at growth. Useful mindset, often oversold.","Testing a new footer line on shared recaps for one week."],
+ ["Monetization strategy vs. pricing","m","Strategy is what you charge for and how (subscription, seats, usage). Pricing is the actual numbers.","Strategy: charge per seat. Pricing: $20 per seat."]
+];
+const list=document.getElementById('glist'), q=document.getElementById('q'), countEl=document.getElementById('count');
+const names={g:"Growth",m:"Monetization",b:"Both",f:"Framework or metric"};
+let filter="all";
+function esc(s){return s.replace(/[&<>"]/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]))}
+function render(){
+  const term=q.value.trim().toLowerCase();
+  const rows=T.filter(t=>(filter==="all"||t[1]===filter)&&(!term||(t[0]+" "+t[2]+" "+t[3]).toLowerCase().includes(term)))
+               .sort((a,b)=>a[0].localeCompare(b[0]));
+  list.innerHTML=rows.length?rows.map(t=>`<article class="term"><header><h3>${esc(t[0])}</h3><span class="tag ${t[1]}">${names[t[1]]}</span></header><p>${esc(t[2])}</p><p class="ex"><b>In Recap:</b> ${esc(t[3])}</p></article>`).join(""):`<p class="empty">No term matches "${esc(q.value)}". Try a shorter word.</p>`;
+  countEl.textContent=rows.length+" of "+T.length+" terms";
+}
+q.addEventListener('input',render);
+document.querySelectorAll('.chips button').forEach(b=>b.addEventListener('click',()=>{
+  filter=b.dataset.f;
+  document.querySelectorAll('.chips button').forEach(x=>x.setAttribute('aria-pressed',x===b?"true":"false"));
+  render();
+}));
+render();
+
+// active TOC link
+const links=[...document.querySelectorAll('#tocList a')];
+const secs=links.map(a=>document.querySelector(a.getAttribute('href')));
+if('IntersectionObserver' in window){
+  const io=new IntersectionObserver(es=>{es.forEach(e=>{if(e.isIntersecting){links.forEach(l=>l.classList.toggle('on',l.getAttribute('href')==='#'+e.target.id))}})},{rootMargin:"-30% 0px -60% 0px"});
+  secs.forEach(s=>s&&io.observe(s));
+}
+// theme toggle
+const btn=document.getElementById('themeBtn');
+function cur(){const t=document.documentElement.dataset.theme;if(t)return t;return matchMedia('(prefers-color-scheme: dark)').matches?'dark':'light'}
+try{const s=localStorage.getItem('wiki-theme');if(s)document.documentElement.dataset.theme=s}catch(e){}
+btn.addEventListener('click',()=>{const n=cur()==='dark'?'light':'dark';document.documentElement.dataset.theme=n;try{localStorage.setItem('wiki-theme',n)}catch(e){}});
+</script>
+</body>
+</html>

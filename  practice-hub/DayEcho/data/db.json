@@ -1,0 +1,72 @@
+{
+  "tasks": [
+    {
+      "id": "task-1",
+      "title": "LeetCode SQL 41",
+      "status": "not-started",
+      "scheduledDate": "2026-10-18",
+      "createdAt": "2026-10-01T09:00:00.000Z",
+      "tags": [
+        "SQL"
+      ],
+      "deletedAt": "2026-10-18T09:12:12.874Z"
+    },
+    {
+      "id": "task-2",
+      "title": "统计学真题 41",
+      "status": "done",
+      "scheduledDate": "2026-10-16",
+      "createdAt": "2026-10-01T09:00:00.000Z",
+      "completedAt": "2026-10-16T14:00:00.000Z",
+      "tags": [],
+      "deletedAt": "2026-10-18T09:12:11.395Z"
+    },
+    {
+      "id": "task-3",
+      "title": "统计学真题 42",
+      "status": "not-started",
+      "createdAt": "2026-10-01T09:00:00.000Z",
+      "tags": [],
+      "deletedAt": "2026-10-18T09:12:32.943Z"
+    },
+    {
+      "id": "task-4",
+      "title": "买新的笔记本",
+      "status": "not-started",
+      "createdAt": "2026-10-01T09:00:00.000Z",
+      "tags": [],
+      "deletedAt": "2026-10-18T09:12:33.730Z"
+    },
+    {
+      "id": "be57b4d3-04cc-4203-9c39-7c3744f88547",
+      "title": "三诺调研",
+      "tags": [],
+      "status": "done",
+      "createdAt": "2026-10-18T09:12:29.504Z",
+      "completedAt": "2026-10-21T03:05:05.390Z",
+      "deletedAt": "2026-10-23T04:58:57.686Z"
+    },
+    {
+      "id": "69a2e747-8f81-4c5b-b5c8-f681aeb79833",
+      "title": "调研更好的幻灯片制作途径",
+      "tags": [],
+      "status": "not-started",
+      "createdAt": "2026-10-21T03:05:42.099Z"
+    },
+    {
+      "id": "ed5c267d-50b8-474d-bd4e-c89acc15bd04",
+      "title": "市场调研",
+      "tags": [],
+      "status": "not-started",
+      "createdAt": "2026-10-21T06:35:46.541Z",
+      "deletedAt": "2026-10-23T07:48:56.497Z"
+    },
+    {
+      "id": "7e7b25b6-252e-44b6-a97a-79e17ff04c2f",
+      "title": "收集更多的 UI 组件素材",
+      "tags": [],
+      "status": "not-started",
+      "createdAt": "2026-10-23T07:48:46.190Z"
+    }
+  ]
+}
